@@ -1,0 +1,6 @@
+com/acme/api/OrderController$OrderDto.class
+com/acme/api/OrderService$Order.class
+com/acme/api/OrderController.class
+com/acme/api/OrderService.class
+com/acme/api/OrderRepository.class
+com/acme/api/OrderController$CreateOrderRequest.class

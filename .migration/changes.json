@@ -1,0 +1,27 @@
+[
+  {
+    "category": "security-cve",
+    "file": "pom.xml",
+    "description": "[CRITICAL] CVE-2022-1471: org.yaml:snakeyaml:1.30 \u2014 Remote code execution via YAML deserialization using Constructor class"
+  },
+  {
+    "category": "security-cve",
+    "file": "pom.xml",
+    "description": "[HIGH] CVE-2020-25638: org.hibernate:hibernate-core:5.4.33.Final \u2014 SQL injection via JPA criterion API when using literals"
+  },
+  {
+    "category": "security-cve",
+    "file": "pom.xml",
+    "description": "[HIGH] CVE-2022-46364: org.apache.cxf:cxf-rt-frontend-jaxrs:3.3.13 \u2014 Server-Side Request Forgery (SSRF) via WADL service description"
+  },
+  {
+    "category": "security-cve",
+    "file": "pom.xml",
+    "description": "[MEDIUM] DEPRECATED: javax.servlet:javax.servlet-api:4.0.1 \u2014 javax.servlet namespace is end-of-life and receives no security patches"
+  },
+  {
+    "category": "security-cve",
+    "file": "pom.xml",
+    "description": "[MEDIUM] CVE-2020-15250: junit:junit:4.13.2 \u2014 TemporaryFolder creates files readable by other local users"
+  }
+]
