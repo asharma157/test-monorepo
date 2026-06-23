@@ -1,10 +1,10 @@
 package com.acme.api;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.transaction.Transactional;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.transaction.Transactional;
 
 import org.springframework.stereotype.Service;
 
@@ -14,8 +14,8 @@ import java.util.stream.Collectors;
 
 /**
  * Migration targets:
- *  - javax.persistence  → jakarta.persistence
- *  - javax.transaction  → jakarta.transaction
+ *  - jakarta.persistence  → jakarta.persistence
+ *  - jakarta.transaction  → jakarta.transaction
  *  - Hibernate 5 @Entity behaviour differences under Hibernate 6
  *  - spring.jpa.properties.hibernate.dialect no longer required in SB3
  */
