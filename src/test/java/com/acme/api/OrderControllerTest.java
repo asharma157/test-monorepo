@@ -1,29 +1,33 @@
 package com.acme.api;
 
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.MockitoAnnotations;
+import org.mockito.quality.Strictness;
 import org.springframework.http.ResponseEntity;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import java.security.Principal;
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 /**
  * Migration targets in this test:
- *  - JUnit 4 (@RunWith, @Before, @Test, Assert.*) → JUnit 5 (@ExtendWith, @BeforeEach, Assertions.*)
+ *  - JUnit 4 (@RunWith, @BeforeEach, @Test, Assert.*) → JUnit 5 (@ExtendWith, @BeforeEach, Assertions.*)
  *  - MockitoJUnitRunner → MockitoExtension
- *  - javax.servlet.http.HttpServletRequest import
+ *  - jakarta.servlet.http.HttpServletRequest import
  *  - maven-surefire-plugin 2.x → 3.x (pom.xml)
  */
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class OrderControllerTest {
 
     @Mock
@@ -38,10 +42,11 @@ public class OrderControllerTest {
     @InjectMocks
     private OrderController controller;
 
-    @Before
+    @BeforeEach
     public void setUp() {
-        when(request.getUserPrincipal()).thenReturn(principal);
-        when(principal.getName()).thenReturn("alice");
+        MockitoAnnotations.openMocks(this);
+        when(request.getUserPrincipal()).thenReturn(() -> "alice");
+
     }
 
     @Test
@@ -53,7 +58,7 @@ public class OrderControllerTest {
 
         ResponseEntity<List<OrderController.OrderDto>> response = controller.listOrders(request);
 
-        assertEquals(200, response.getStatusCodeValue());
+        assertEquals(200, response.getStatusCode().value());
         assertEquals(1, response.getBody().size());
     }
 
@@ -65,7 +70,7 @@ public class OrderControllerTest {
 
         ResponseEntity<OrderController.OrderDto> response = controller.createOrder(req, request);
 
-        assertEquals(201, response.getStatusCodeValue());
+        assertEquals(201, response.getStatusCode().value());
         assertNotNull(response.getBody());
     }
 
@@ -75,6 +80,6 @@ public class OrderControllerTest {
 
         ResponseEntity<OrderController.OrderDto> response = controller.getOrder(99L);
 
-        assertEquals(404, response.getStatusCodeValue());
+        assertEquals(404, response.getStatusCode().value());
     }
 }

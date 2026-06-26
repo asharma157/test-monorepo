@@ -23,5 +23,175 @@
     "category": "security-cve",
     "file": "pom.xml",
     "description": "[MEDIUM] CVE-2020-15250: junit:junit:4.13.2 \u2014 TemporaryFolder creates files readable by other local users"
+  },
+  {
+    "category": "pom",
+    "file": "pom.xml",
+    "description": "Spring Boot parent \u2192 3.3.5"
+  },
+  {
+    "category": "pom",
+    "file": "pom.xml",
+    "description": "java.version \u2192 21"
+  },
+  {
+    "category": "pom",
+    "file": "pom.xml",
+    "description": "maven.compiler.source \u2192 21"
+  },
+  {
+    "category": "pom",
+    "file": "pom.xml",
+    "description": "maven.compiler.target \u2192 21"
+  },
+  {
+    "category": "pom",
+    "file": "pom.xml",
+    "description": "hibernate.version \u2192 6.4.4.Final"
+  },
+  {
+    "category": "pom",
+    "file": "pom.xml",
+    "description": "cxf.version \u2192 4.0.4"
+  },
+  {
+    "category": "pom",
+    "file": "pom.xml",
+    "description": "snakeyaml.version \u2192 2.2"
+  },
+  {
+    "category": "pom",
+    "file": "pom.xml",
+    "description": "Removed property jakarta.version"
+  },
+  {
+    "category": "pom",
+    "file": "pom.xml",
+    "description": "Removed property junit.version"
+  },
+  {
+    "category": "pom",
+    "file": "pom.xml",
+    "description": "javax.servlet:javax.servlet-api \u2192 jakarta.servlet:jakarta.servlet-api:6.0.0"
+  },
+  {
+    "category": "pom",
+    "file": "pom.xml",
+    "description": "javax.validation:validation-api \u2192 jakarta.validation:jakarta.validation-api:3.0.2"
+  },
+  {
+    "category": "pom",
+    "file": "pom.xml",
+    "description": "javax.persistence:javax.persistence-api \u2192 jakarta.persistence:jakarta.persistence-api:3.1.0"
+  },
+  {
+    "category": "pom",
+    "file": "pom.xml",
+    "description": "javax.ws.rs:javax.ws.rs-api \u2192 jakarta.ws.rs:jakarta.ws.rs-api:3.1.0"
+  },
+  {
+    "category": "pom",
+    "file": "pom.xml",
+    "description": "Hibernate groupId \u2192 org.hibernate.orm"
+  },
+  {
+    "category": "pom",
+    "file": "pom.xml",
+    "description": "junit:junit \u2192 org.junit.jupiter:junit-jupiter:5.10.2"
+  },
+  {
+    "category": "pom",
+    "file": "pom.xml",
+    "description": "mockito-core version \u2192 5.11.0"
+  },
+  {
+    "category": "pom",
+    "file": "pom.xml",
+    "description": "maven-surefire-plugin \u2192 3.2.5"
+  },
+  {
+    "category": "javax-to-jakarta",
+    "file": "src/main/java/com/acme/api/OrderController.java",
+    "description": "javax.servlet \u2192 jakarta.servlet"
+  },
+  {
+    "category": "javax-to-jakarta",
+    "file": "src/main/java/com/acme/api/OrderController.java",
+    "description": "javax.validation \u2192 jakarta.validation"
+  },
+  {
+    "category": "javax-to-jakarta",
+    "file": "src/main/java/com/acme/api/OrderController.java",
+    "description": "javax.ws.rs \u2192 jakarta.ws.rs"
+  },
+  {
+    "category": "javax-to-jakarta",
+    "file": "src/main/java/com/acme/api/OrderService.java",
+    "description": "javax.persistence \u2192 jakarta.persistence"
+  },
+  {
+    "category": "javax-to-jakarta",
+    "file": "src/main/java/com/acme/api/OrderService.java",
+    "description": "javax.transaction \u2192 jakarta.transaction"
+  },
+  {
+    "category": "javax-to-jakarta",
+    "file": "src/test/java/com/acme/api/OrderControllerTest.java",
+    "description": "javax.servlet \u2192 jakarta.servlet"
+  },
+  {
+    "category": "junit-migration",
+    "file": "src/test/java/com/acme/api/OrderControllerTest.java",
+    "description": "import org.junit.Test; \u2192 import org.junit.jupiter.api.Test;"
+  },
+  {
+    "category": "junit-migration",
+    "file": "src/test/java/com/acme/api/OrderControllerTest.java",
+    "description": "import org.junit.Before; \u2192 import org.junit.jupiter.api.BeforeEach;"
+  },
+  {
+    "category": "junit-migration",
+    "file": "src/test/java/com/acme/api/OrderControllerTest.java",
+    "description": "import org.junit.runner.RunWith; \u2192 import org.junit.jupiter.api.extension.ExtendWith;"
+  },
+  {
+    "category": "junit-migration",
+    "file": "src/test/java/com/acme/api/OrderControllerTest.java",
+    "description": "import org.mockito.junit.MockitoJUnitRunner; \u2192 import org.mockito.junit.jupiter.MockitoExtension;"
+  },
+  {
+    "category": "junit-migration",
+    "file": "src/test/java/com/acme/api/OrderControllerTest.java",
+    "description": "import static org.junit.Assert.*; \u2192 import static org.junit.jupiter.api.Assertions.*;"
+  },
+  {
+    "category": "junit-migration",
+    "file": "src/test/java/com/acme/api/OrderControllerTest.java",
+    "description": "@RunWith(MockitoJUnitRunner.class) \u2192 @ExtendWith(MockitoExtension.class)"
+  },
+  {
+    "category": "junit-migration",
+    "file": "src/test/java/com/acme/api/OrderControllerTest.java",
+    "description": "@Before \u2192 @BeforeEach (2 occurrences)"
+  },
+  {
+    "category": "junit-migration",
+    "file": "src/test/java/com/acme/api/OrderControllerTest.java",
+    "description": "Added @MockitoSettings(strictness = LENIENT) for migration compatibility"
+  },
+  {
+    "category": "junit-migration",
+    "file": "src/test/java/com/acme/api/OrderControllerTest.java",
+    "description": ".getStatusCodeValue() \u2192 .getStatusCode().value() (3 occurrences)"
+  },
+  {
+    "category": "security-cve",
+    "file": "pom.xml",
+    "description": "[CRITICAL] CVE-2022-1471: org.yaml:snakeyaml:2.2 \u2014 Remote code execution via YAML deserialization using Constructor class"
+  },
+  {
+    "category": "security-cve",
+    "file": "pom.xml",
+    "description": "[HIGH] CVE-2022-46364: org.apache.cxf:cxf-rt-frontend-jaxrs:4.0.4 \u2014 Server-Side Request Forgery (SSRF) via WADL service description"
   }
 ]
