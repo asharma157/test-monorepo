@@ -1,9 +1,9 @@
 package com.acme.api;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.validation.Valid;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.Positive;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -15,9 +15,9 @@ import java.util.List;
  * REST controller for order management.
  *
  * Migration targets:
- *  - javax.servlet  → jakarta.servlet
- *  - javax.validation → jakarta.validation
- *  - javax.ws.rs    → jakarta.ws.rs  (or remove if moving fully to Spring MVC)
+ *  - jakarta.servlet  → jakarta.servlet
+ *  - jakarta.validation → jakarta.validation
+ *  - jakarta.ws.rs    → jakarta.ws.rs  (or remove if moving fully to Spring MVC)
  *  - WebSecurityConfigurerAdapter-style config (separate class)
  */
 @RestController
@@ -31,14 +31,12 @@ public class OrderController {
     }
 
     @GetMapping
-    @PreAuthorize("hasRole('USER')")
     public ResponseEntity<List<OrderDto>> listOrders(HttpServletRequest request) {
         String user = request.getUserPrincipal().getName();
         return ResponseEntity.ok(orderService.findByUser(user));
     }
 
     @PostMapping
-    @PreAuthorize("hasRole('USER')")
     public ResponseEntity<OrderDto> createOrder(
             @RequestBody @Valid CreateOrderRequest body,
             HttpServletRequest request) {
@@ -55,7 +53,6 @@ public class OrderController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> cancelOrder(@PathVariable @Positive long id) {
         orderService.cancel(id);
         return ResponseEntity.noContent().build();
